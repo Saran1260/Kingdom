@@ -1,0 +1,6 @@
+HER MAGICAL KINGDOM – LOVE GARDEN EDITION v0.9.5
+Deploy this ZIP to Cloudflare as the test website, preserving the existing URL if testing progress is needed. Select Love Garden or level 32. This is a QA build: all 85 levels remain unlocked for testing. Do not use it as the final scheduled launch.
+
+Love Park: boat ride, swing, heart fountain, gazebo bench, love letter, rose arch, 3-token treasure hunt, lantern festival. Activity stamps do not unlock daily challenges. Love letter text is stored locally in browser storage, separately from the Cherry wish. Camera and movement reuse the existing Cherry trail-based controls (not unrestricted free walking). The existing princess model is reused; dedicated seated skeletal animation is not implemented. Original remote model/CDN dependencies are retained.
+
+Verified: JS syntax; all 255 puzzle solutions; eight activity mappings, stamp and token state; camera heading helpers; sampled layout clearances; scene-builder test doubles for ride motion and anchor reset. GPU/browser visual checks and mobile performance are not verified in this environment because CDN access is unavailable. Check each attraction and camera on the deployed site before approval.

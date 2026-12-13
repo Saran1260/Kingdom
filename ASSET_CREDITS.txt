@@ -1,0 +1,15 @@
+Optional remotely loaded asset: Fairy tale princess by Polyfork
+https://polyfork.dev/asset/fairy-tale-princess-base
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Integration changes: fit to game scale, lighting and animation selection. No binary bundled. Internet and provider CORS availability required. Existing original character is retained as fallback. This is a low-poly rigged candidate, not a verified final premium design.
+
+V0.8.2 modifications: custom silk material shader and portrait lighting. Original mesh and skeleton retained.
+V0.9.0: original locally authored bunny, tree geometry, sky shader, paving and fountain changes. Existing remote princess model retained; material edits and conditional tiara jewel added. No external assets bundled or purchased.
+
+V0.9.1: original reference-inspired layered gown mesh, procedural floral embroidery texture, trim and jewelry. Existing Polyfork rig and face retained; no generated portrait used as texture.
+
+V0.9.2: original procedural facial mesh and hair geometry authored for this project. No portrait texture or external head asset.
+
+V0.9.5: Original Love Garden procedural meshes, gardens and animated attractions. Existing external princess dependency unchanged.
+
+Kenney (https://kenney.nl): Nature Kit 2.1, Fantasy Town Kit 2.0, Mini Forest 1.0. CC0 1.0. Selected original meshes with customized Sakura materials and palette textures. Original license notices included in art/kenney/{nature,town,forest}/LICENSE.txt.

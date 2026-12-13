@@ -1,0 +1,12 @@
+export const worlds=[['Cherry Blossom Village','செர்ரி மலர் கிராமம்',15],['Strawberry Café','ஸ்ட்ராபெரி கஃபே',31],['Love Garden','காதல் தோட்டம்',45],['Dream Island','கனவுத் தீவு',59],['Princess Kingdom','இளவரசி ராஜ்ஜியம்',74],['Birthday Castle','பிறந்தநாள் அரண்மனை',85]];
+export const initial=()=>({done:{},miniDone:{},miniSound:true,keyTreasureOpened:false,attempts:{},stars:0,lifetime:0,gems:0,lives:5,recovered:{},recoveryDays:{},owned:[],locale:'en',weather:true,timeMode:'auto',weatherMode:'auto',graphics:'auto'});
+export function dayIndex(now=Date.now()){return Math.floor((now-Date.parse('2027-01-01T00:00:00+05:30'))/86400000)+1}
+export function status(s,n,day,now,testMode=false){if(!Number.isInteger(n)||n<1||n>85)return 'locked';if(s.done[n])return 'completed';if(!testMode&&n>day)return 'locked';if(!testMode&&n<day&&!s.recovered[n])return 'missed';if((s.attempts[n]?.until||0)>now)return 'cooldown';return 'available'}
+export function recover(s,n,day){if(status(s,n,day,Infinity)!=='missed'||s.lives<1||s.recoveryDays[day])return s;return {...s,lives:s.lives-1,recovered:{...s.recovered,[n]:true},recoveryDays:{...s.recoveryDays,[day]:true}}}
+export const questionUnlocked=(s,n)=>!!(s.miniDone?.[n]||s.done?.[n]);
+export const keyCount=s=>Array.from({length:85},(_,i)=>i+1).filter(n=>questionUnlocked(s,n)).length;
+export function openKeyTreasure(s){return keyCount(s)===85&&!s.keyTreasureOpened?{...s,keyTreasureOpened:true}:s;}
+export function unlockMini(s,n,day,now,testMode=false){if(!Number.isInteger(n)||n<1||n>85||status(s,n,day,now,testMode)!=='available'||questionUnlocked(s,n))return s;return {...s,miniDone:{...s.miniDone,[n]:true}};}
+export function submit(s,n,day,now,correct,testMode=false){if(status(s,n,day,now,testMode)!=='available'||!questionUnlocked(s,n))return s;let a=s.attempts[n]||{total:0,session:0,until:0};let session=a.until&&a.until<=now?0:a.session;let total=a.total+1;let attempts={...s.attempts,[n]:{total,session:session+1,until:!correct&&session+1>=3?now+1800000:0}};if(!correct)return {...s,attempts};let stars=Math.max(1,4-total),count=Object.keys(s.done).length+1;return {...s,attempts,done:{...s.done,[n]:stars},stars:s.stars+stars,lifetime:s.lifetime+stars,gems:s.gems+(count%7===0?1:0)}}
+export const finale=(s,day)=>day>=85&&Object.keys(s.done).length===85;
+export const dateLabel=n=>new Date(Date.UTC(2027,0,n)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});

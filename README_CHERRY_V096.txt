@@ -1,0 +1,5 @@
+HER MAGICAL KINGDOM - Cherry Blossom Visual & Attraction Patch v0.9.6
+Base: v0.9.5, preserving all six worlds and existing test progress keys.
+Upload this ZIP to a separate Cloudflare test deployment. index.html is at the root.
+Cherry only: staged approaches, face target, pet side/wait anchor, camera frames princess and landmark, manual 360 and close-up remain. Denser sakura trees, pavement joints, brighter fountain water and night lighting, reduced attraction sign clutter.
+Validation: 147 mathematical camera framing checks on seven stage configurations and seven aspect ratios, 7 sampled stage placement checks, 255 puzzle solution checks, syntax checks, service worker paths and ZIP checks. These checks do not replace live GPU rendering. CDN and external GLB access unavailable in the build environment. Test on phone and laptop in Cloudflare. No new princess rig, true seated animation, or full collision physics. Camera/approach can require further live adjustments. All 85 levels remain unlocked for testing; NOT production scheduling.

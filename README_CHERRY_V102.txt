@@ -1,0 +1,2 @@
+v1.0.2 — Petal Gate fountain fireworks
+Six decorative virtual spark fountains, three per side; automatic during the existing 7-second gate walk after approach. Existing pots and central path retained. Two batched animated draw calls, adaptive spark counts, depth-tested world-space effects visible from all camera angles. No changes to puzzle rules, reward state, other activities or character. Live mobile GPU rendering not verified.
